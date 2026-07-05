@@ -1,0 +1,42 @@
+# Supabase CLI config for BDubs.
+# Link with: npx supabase link --project-ref <REF>   (REF from the dashboard URL)
+project_id = "bdubs"
+
+[auth]
+enable_signup = true
+
+[auth.email]
+enable_signup = true
+enable_confirmations = true
+otp_length = 6
+otp_expiry = 600
+
+[functions.validate-signup]
+verify_jwt = false
+
+[functions.request-help]
+verify_jwt = true
+
+[functions.claim-help]
+verify_jwt = true
+
+[functions.complete-help]
+verify_jwt = true
+
+[functions.confirm-help]
+verify_jwt = true
+
+[functions.post-story]
+verify_jwt = true
+
+[functions.respond-ride]
+verify_jwt = true
+
+[functions.report-content]
+verify_jwt = true
+
+[functions.delete-account]
+verify_jwt = true
+
+[functions.cron-housekeeping]
+verify_jwt = false
