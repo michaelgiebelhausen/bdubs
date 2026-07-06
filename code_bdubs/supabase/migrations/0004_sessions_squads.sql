@@ -2,11 +2,13 @@
 -- Positions are stored as lat/lng doubles for the client AND synced to a
 -- PostGIS geography column (trigger) for radius queries — best of both.
 
+create extension if not exists pgcrypto;
+
 create table squads (
   id uuid primary key default gen_random_uuid(),
   name text not null check (char_length(name) between 2 and 40),
   created_by uuid not null references profiles(id),
-  invite_code text unique not null default encode(gen_random_bytes(6), 'hex'),
+  invite_code text unique not null default encode(extensions.gen_random_bytes(6), 'hex'),
   created_at timestamptz not null default now()
 );
 
